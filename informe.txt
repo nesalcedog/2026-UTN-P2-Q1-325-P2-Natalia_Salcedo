@@ -1,0 +1,6 @@
+===== INFORME =====
+Fecha: 2026-06-30T20:18:09.699842
+Socios Registrados: 2
+Libros Registrados: 3
+Prestamos activos: 1
+Libros disponibles: 2

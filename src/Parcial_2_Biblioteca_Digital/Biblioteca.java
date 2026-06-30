@@ -101,6 +101,8 @@ public class Biblioteca implements IExportable {
             bw.newLine();
             
             System.out.println("Reporte exportado en: " + rutaArchivo);
+        } catch (IOException e) {
+            System.out.println("Error al exportar el reporte: " + e.getMessage()); 
         }
     }
     

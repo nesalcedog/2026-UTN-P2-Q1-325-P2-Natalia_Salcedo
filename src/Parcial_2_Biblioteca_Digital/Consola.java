@@ -36,7 +36,7 @@ public class Consola {
             System.out.println("7. Registrar devolucion");
             System.out.println("8. Mostrar prestamos activos");
             System.out.println("9. Generar un informe institucional en un archivo de texto");
-            System.out.println("10. Guardar la información y finalizar el programa");
+            System.out.println("10. Guardar la informacion y finalizar el programa");
             System.out.println("0. Salir");
             System.out.print("Elija una opción: ");
             
@@ -223,15 +223,15 @@ public class Consola {
     
     // ----- PUNTO 8 MOSTRAR PRESTAMOS ACTIVOS -----
     private void mostrarPrestamosActivos() {
-        System.out.println("\n===== LISTADO DE PRÉSTAMOS ACTIVOS =====");
+        System.out.println("\n===== LISTADO DE PRESTAMOS ACTIVOS =====");
 
-        // Obtenemos la lista completa de préstamos
+
         ArrayList<Prestamo> lista = biblioteca.getRepositorioPrestamos().listarArray();
-
+    
         boolean hayActivos = false;
 
         for (Prestamo p : lista) {
-
+            
             if (p.isActivo()) {
                 System.out.println(p); 
                 System.out.println("----------------------------------------");
