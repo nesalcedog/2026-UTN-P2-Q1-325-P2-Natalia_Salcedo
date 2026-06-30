@@ -1,6 +1,7 @@
 
 package Parcial_2_Biblioteca_Digital;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -73,6 +74,7 @@ public class Consola {
                         break;
                     case 10:
                         guardarYFinalizar();
+                        salir = true;
                         break;
                     case 0:
                         System.out.println("\nSaliendo del sistema...");
@@ -129,8 +131,7 @@ public class Consola {
         System.out.print("Año de publicación (Formato AAAA-MM-DD): ");
         String fechaTexto = scanner.nextLine();
     
-    try {
-        
+        try {        
             LocalDate fecha = LocalDate.parse(fechaTexto); 
             
             Libro nuevoLibro = new Libro(codigo, titulo, autor, fecha);
@@ -145,7 +146,7 @@ public class Consola {
     
     // ----- PUNTO 3 LISTAR SOCIOS REGISTRADOS -----
     private void listarSociosRegistrados(){
-     System.out.println("\n-- LISTADO DE SOCIOS --");    
+        System.out.println("\n-- LISTADO DE SOCIOS --");    
         System.out.println(biblioteca.getRepositorioSocios().listar());
     }
     
@@ -173,7 +174,7 @@ public class Consola {
     
     // ---- PUNTO 5 BUSCAR LIBRO POR CODIGO -----
     private void buscarLibroPorCodigo(){
-        System.out.println("\nIngrese el Codigo del Libro a buscar: ");
+        System.out.println("\nIngrese el Codigo del libro a buscar: ");
         String codigoLibro = scanner.nextLine();
         
         Libro l = biblioteca.getRepositorioLibros().buscar(codigoLibro);
@@ -181,7 +182,7 @@ public class Consola {
         if (l != null) {
             System.out.println("Encontrado: " + l);
         } else {
-            System.out.println("No existe ningun libro con ese codigo.");
+            System.out.println("No existe ningun libro con ese codigo");
         }        
     }
     
@@ -189,19 +190,69 @@ public class Consola {
     private void registrarPrestamo() {
         System.out.println("\n-- REGISTRAR NUEVO PRESTAMO --");
         
-        System.out.print("DNI del Cliente: ");
+        System.out.print("DNI del cliente: ");
         String dni = scanner.nextLine();    
-        System.out.print("Codigo del Libro: ");
+        System.out.print("Codigo del libro: ");
         String codigoLibro = scanner.nextLine();
         
         
         if (biblioteca.registrarPrestamo(dni, codigoLibro)){
             System.out.println("Prestamo realizado correctamente.");
         }else {
-            System.out.println("No se pudo realizar el prestamo. Verifica los datos.");
-        }
-        
+            System.out.println("No se pudo realizar el prestamo. Intente nuevamente.");
+        }        
     }
+    
+    // ----- PUNTO 7 REGISTRAR DEVOLUCIONES -----
+    private void registrarDevolucion(){
+        System.out.println("\n-- REGISTRO DEVOLUCION --");
+        System.out.println("Numero de prestamo: ");        
+        
+        try {
+            int nroPrestamo = Integer.parseInt(scanner.nextLine());
+            
+            if (biblioteca.registrarDevolucion(nroPrestamo)) {
+                System.out.println("Devolucion exitosa :)");
+            }
+            
+            
+        } catch (NumberFormatException e) {
+            System.out.println("Error: El ID debe ser un numero.");
+        }
+    }
+    
+    // ----- PUNTO 8 MOSTRAR PRESTAMOS ACTIVOS -----
+    private void mostrarPrestamosActivos() {
+        System.out.println("\n===== LISTADO DE PRÉSTAMOS ACTIVOS =====");
 
+        // Obtenemos la lista completa de préstamos
+        ArrayList<Prestamo> lista = biblioteca.getRepositorioPrestamos().listarArray();
+
+        boolean hayActivos = false;
+
+        for (Prestamo p : lista) {
+
+            if (p.isActivo()) {
+                System.out.println(p); 
+                System.out.println("----------------------------------------");
+                hayActivos = true;
+            }
+        }
+    }
+    
+    private void generarInformeTxt(){
+       
+        try {            
+            biblioteca.exportar("informe.txt");
+        } catch (IOException e) {            
+            System.out.println("Error al exportar el archivo: " + e.getMessage());
+        }
+    }
+    
+    private void guardarYFinalizar(){
+        biblioteca.guardarSistemaCompleto();         
+          
+    } 
+    
 }
     

@@ -1,13 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package Parcial_2_Biblioteca_Digital;
 
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 
 /**
@@ -70,21 +68,38 @@ public class Biblioteca implements IExportable {
         try (FileWriter fw = new FileWriter(rutaArchivo);
              BufferedWriter bw = new BufferedWriter(fw)) {
             
-            bw.write("===== INFORME PRESTAMOS ACTIVOS =====");
-            bw.newLine();
+            
+            LocalDateTime hora = LocalDateTime.now();         
+            
             int activos = 0;
-            
-            
+            int disponibles = 0;
+            int sociosTotales = repositorioSocios.getMapa().size();
+            int librosTotales = repositorioLibros.getMapa().size();
+
             for (Prestamo p : repositorioPrestamos.getMapa().values()) {
                 if (p.isActivo()) {
-                    bw.write(p.toString());
-                    bw.newLine();
-                    bw.write("----------------------------------------"); 
-                    bw.newLine();
                     activos++;
                 }
             }
-            if (activos == 0) bw.write("No hay prestamos activos.");
+            for (Libro l : repositorioLibros.getMapa().values()) {
+                if (l.isDisponible()) {
+                    disponibles++;
+                }
+            }
+            //TEXTO
+            bw.write("===== INFORME =====");
+            bw.newLine();
+            bw.write("Fecha: " + hora);
+            bw.newLine();
+            bw.write("Socios Registrados: " + sociosTotales);
+            bw.newLine();
+            bw.write("Libros Registrados: " + librosTotales);
+            bw.newLine();
+            bw.write("Prestamos activos: " + activos);
+            bw.newLine();
+            bw.write("Libros disponibles: " + disponibles);
+            bw.newLine();
+            
             System.out.println("Reporte exportado en: " + rutaArchivo);
         }
     }
